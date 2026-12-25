@@ -1,0 +1,32 @@
+name: Publish RaidenSim
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Git stores the large weights in ordered chunks. Reassemble them only
+      # inside the deployment artifact so the browser can load the original
+      # ONNX external data URL and never has to buffer individual chunks.
+      - name: Restore model and verify all photo assets
+        run: |
+          cat weights/part-* > site/local-photo/triplane_q8.onnx.data
+          cd site/local-photo
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
