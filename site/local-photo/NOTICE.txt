@@ -1,0 +1,13 @@
+Bundled unchanged for local, on-demand foreground selection.
+All files below are licensed under Apache-2.0. See LICENSE.txt.
+
+MediaPipe Tasks Vision 0.10.21
+Copyright Google LLC and The MediaPipe Authors
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21
+vision_bundle.mjs and wasm/vision_wasm*_internal.{js,wasm}
+
+MediaPipe Interactive Segmenter, MagicTouch Float32 v1
+Copyright Google LLC
+https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite
+https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch
+magic_touch.tflite
